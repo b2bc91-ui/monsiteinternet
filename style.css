@@ -1,0 +1,285 @@
+/* ---------- Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+
+body {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  background: #f3eee4;
+  color: #2a2622;
+}
+
+a { color: #a8442a; }
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+}
+
+/* ---------- Colonne de gauche ---------- */
+body > header {
+  grid-row: 1 / span 2;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 24px;
+  background: #22352f;
+  color: #f3eee4;
+}
+
+body > header h1 {
+  font-size: 34px;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+}
+
+.tagline {
+  margin: 10px 0 40px;
+  padding-top: 10px;
+  border-top: 2px solid #c8643c;
+  font-size: 14px;
+  color: #c9d3cd;
+}
+
+nav ul { list-style: none; }
+
+nav a {
+  display: block;
+  padding: 10px 0 10px 14px;
+  border-left: 4px solid transparent;
+  color: #f3eee4;
+  text-decoration: none;
+}
+
+nav a:hover {
+  border-left-color: #8a9a92;
+}
+
+nav a.active {
+  border-left-color: #c8643c;
+  font-weight: bold;
+}
+
+nav a:focus-visible {
+  outline: 2px solid #f3eee4;
+  outline-offset: 2px;
+}
+
+/* ---------- Contenu ---------- */
+main {
+  max-width: 880px;
+  padding: 48px 48px 24px;
+}
+
+main section { display: none; }
+main section.active { display: block; }
+
+main h2 {
+  font-size: 32px;
+  margin-bottom: 28px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid #22352f;
+}
+
+footer {
+  padding: 16px 48px 28px;
+  font-size: 14px;
+  color: #6b645b;
+}
+
+/* ---------- Interests ---------- */
+.video-short {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 9 / 16;
+  border: 0;
+  margin: 0 0 16px;
+}
+
+/* ---------- Books and films ---------- */
+#bookandfilms .item {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  margin-bottom: 48px;
+}
+
+#bookandfilms .cover {
+  position: relative;
+  flex: 0 0 260px;
+}
+
+#bookandfilms .cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #22352f;
+}
+
+#bookandfilms .text h3 { margin-bottom: 10px; }
+#bookandfilms .text p { margin-bottom: 12px; }
+
+/* Zones cliquables : trois polygones qui couvrent toute l'image,
+   séparés par les sabres laser. Chaque point = "x% y%". */
+#bookandfilms .zone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+  outline: none;
+}
+
+#bookandfilms .kylo   { clip-path: polygon(0% 15%, 44% 42%, 0% 68%); }
+#bookandfilms .rey    { clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 44% 42%, 0% 15%); }
+#bookandfilms .chewie { clip-path: polygon(0% 68%, 44% 42%, 100% 75%, 100% 100%, 0% 100%); }
+
+/* ---------- IUT ---------- */
+.video-iut {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  background: #000000;
+}
+
+/* ---------- CV ---------- */
+#cv.active {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 40px;
+  align-items: start;
+}
+
+#cv article h2 {
+  margin-bottom: 4px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+#cv .job {
+  margin-bottom: 32px;
+  color: #a8442a;
+  font-weight: bold;
+}
+
+#cv h3 {
+  margin: 28px 0 10px;
+  font-size: 19px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#cv article h3:first-of-type { margin-top: 0; }
+
+#cv h4 { font-size: 17px; }
+
+#cv .meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #6b645b;
+}
+
+#cv .meta span { white-space: nowrap; }
+
+#cv article ul { margin: 4px 0 20px 22px; }
+
+#cv aside {
+  padding: 24px 20px;
+  background: #e6dfd0;
+  border: 2px solid #22352f;
+}
+
+#cv aside img {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  margin: 0 auto 8px;
+  border: 2px solid #22352f;
+  background: #c9c0ad;
+}
+
+#cv aside h3:first-of-type { margin-top: 20px; }
+
+#cv aside ul {
+  margin-left: 18px;
+  font-size: 15px;
+}
+
+#cv aside ul.contact {
+  list-style: none;
+  margin-left: 0;
+  overflow-wrap: anywhere;
+}
+
+#cv aside li { margin-bottom: 4px; }
+
+/* ---------- City ---------- */
+.audio-city {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin-top: 16px;
+}
+
+/* ---------- Tablette et téléphone ---------- */
+@media (max-width: 800px) {
+  body { display: block; }
+
+  body > header {
+    position: static;
+    height: auto;
+    padding: 24px 20px 0;
+  }
+
+  body > header h1 { font-size: 28px; }
+  body > header h1 br { display: none; }
+  .tagline { margin-bottom: 16px; }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    padding: 12px 14px;
+    border-left: 0;
+    border-bottom: 4px solid transparent;
+  }
+
+  nav a:hover { border-bottom-color: #8a9a92; }
+  nav a.active { border-bottom-color: #c8643c; }
+
+  main { padding: 28px 20px 16px; }
+  footer { padding: 16px 20px 24px; }
+
+  #bookandfilms .item { flex-direction: column; }
+  #bookandfilms .cover { flex: none; width: 260px; max-width: 100%; }
+
+  #cv.active { display: block; }
+  #cv aside { margin-top: 32px; }
+}
